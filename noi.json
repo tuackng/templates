@@ -4,8 +4,6 @@
   "file_io": true,
   "target": "typst",
   "filelist": {
-    "main.typ": "ff8b65f4b3fd4beb77d7676a7c34454f935135f6dba8551f55c09b5a909a9c6d.typ",
-    "utils.typ": "89c0f8b21f68c77ace4d3677f736c3c6fbdaa795292aef8b23033504646fb0c3.typ",
     "fonts/SimSun.ttf": "ca4da082cd970f0c8abaa79f213ddcbc475f7b5afabcb81b385998f9ebfbb53f.ttf",
     "fonts/consola.ttf": "c6e6ce8119fdd47ec6a5449a08e2d2ad7f41ea03143aae193068ed9fa58eaebc.ttf",
     "fonts/latinmodern-math.otf": "6075562b771f8b82f0c179e363389684f2dd09de30038269e2628e504bd7be0f.otf",
@@ -20,7 +18,22 @@
     "fonts/simhei.ttf": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8.ttf",
     "fonts/simkai.ttf": "9dd76f7ab430edd091db24c3f18e71410325c1414141aad5fe67947873ffba06.ttf",
     "fonts/TuackNGSymbols.otf": "d13a99ef2f79f9120ab21daa91bccbef1314d0031c41443b85448ebd41ee13c0.otf",
-    "tuackCodeTheme.tmTheme": "bd526ede31675317695eb8f0d5bd24aa5a1f134c92ffed40f59a35791c90a7c0.tmTheme"
+    "tuackCodeTheme.tmTheme": "bd526ede31675317695eb8f0d5bd24aa5a1f134c92ffed40f59a35791c90a7c0.tmTheme",
+    "vendor/mitex/lib.typ": "b83008d32114fa6f0b81df7684fc15ad9a0718e952b566564b2b56ae0fc7cd89.typ",
+    "vendor/mitex/mitex.typ": "da42e95fd8e19c734069379f8890ccebf0c48ff3a1a3469b6ec2f01e7fc36871.typ",
+    "vendor/mitex/mitex.wasm": "f30000cbc2b18a6cdc72c3ce539d3ac443faa9109b4e0272cd274b37c6c1cff7.wasm",
+    "vendor/mitex/specs/README.md": "223d58cc2bb2622dcc980741eb0c1fdfa58e7a4c5013f18d1cc08ea043fdac0c.md",
+    "vendor/mitex/specs/latex/standard.typ": "6fab6c35ede2e87d090c4ad7d9223d9544f6a3e0815ecf1788a7a0b3393af060.typ",
+    "vendor/mitex/specs/mod.typ": "2304c350546cef345a6130db236b5359836cfde11f4337636e13ad60a006ebf4.typ",
+    "vendor/mitex/specs/prelude.typ": "3a6de0070bf294167d43d09b4c633029512d9cfdb4eaf7a729ce5fe75e58515d.typ",
+    "vendor/mitex/LICENSE": "95bd3988beee069fa2848f648dab43cc6e0b2add2ad6bcb17360caf749802bcc",
+    "vendor/oxifmt/lib.typ": "9d1ae81fffd85c20d1cbbc130200f32099615771fa146af36cc4a1e0f0242c2d.typ",
+    "vendor/oxifmt/oxifmt.typ": "e3575b8760f158fca284a66cfefaf033a6b9e31a425f913686fd185e6ed2300a.typ",
+    "vendor/oxifmt/LICENSE": "36bb253818ac13761081556ff5c457d626da9df1eb4f56194d9ad3926c418a68",
+    "vendor/oxifmt/LICENSE-APACHE": "0ad3adeb631c724cf636ab276ce6636816eeb2bc002b852d2989e5ed8bbca694",
+    "vendor/oxifmt/LICENSE-MIT": "14f5b5f40f5fbcf613fec86746979319afb7708e835776467c20b797b45864b5",
+    "utils.typ": "3224690c447e537f906ed404a064207040a2548dbaca88048e28f580ed7a4278.typ",
+    "main.typ": "deec549552dfb0ed53df4eb29970f21bf364daabd9365007bc47ce162c6f3719.typ"
   },
   "processor": []
 }

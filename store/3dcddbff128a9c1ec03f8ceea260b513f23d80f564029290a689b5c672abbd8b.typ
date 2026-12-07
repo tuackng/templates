@@ -1,4 +1,4 @@
-#set document(author: "Tuack-NG with NOI template")
+#set document(author: "Tuack-NG with CCPC template")
 
 #let data = json("data.json")
 #let (problems,) = data
@@ -25,19 +25,13 @@
   none
 }
 
-#import "@preview/oxifmt:1.0.0": strfmt
+#import "vendor/oxifmt/lib.typ": strfmt
 
 #let cjk-align-mark = box(width: 0pt, hide[兔])
 
 #set document(title: data.title)
-#set page(paper: "a4", margin: (left: 2.5cm, right: 2.5cm, top: 2.5cm, bottom: 2.5cm), fill: rgb("#121314"))
-#set text(
-  lang: "zh",
-  font: ("Latin Modern Roman 12", "SimSun"),
-  size: 12pt,
-  fill: rgb("#ffffff"),
-  stroke: 0.15pt + rgb("#ffffff"),
-)
+#set page(paper: "a4", margin: (left: 2.5cm, right: 2.5cm, top: 2.5cm, bottom: 2.5cm))
+#set text(lang: "zh", font: ("Latin Modern Roman 12", "SimSun"), size: 12pt)
 #set par(first-line-indent: (amount: 2em, all: true), spacing: 0.7em, leading: 0.7em)
 
 // From <https://guide.typst.dev/FAQ/fix-enum-list>
@@ -151,7 +145,7 @@
     show regex("\p{sc=Hani}+"): s => {
       underline(s, offset: 3pt, stroke: (
         cap: "round",
-        thickness: 0.15em,
+        thickness: 0.1em,
         dash: (array: (0em, 1em), phase: 0.5em),
       ))
     }
@@ -180,14 +174,14 @@
     it
   }
 }
-#show link: set text(fill: rgb("#ed028c"), stroke: 0.15pt + rgb("#ed028c"))
+#show link: set text(fill: rgb("#ed028c"))
 #show raw: it => {
   in-raw.update(true)
   let mono-font = ("Consolas", "SimSun")
-  set text(font: mono-font, size: 12pt, stroke: none)
+  set text(font: mono-font, size: 12pt)
   show strong: it => text(it.body, weight: "medium")
   if not it.block { it } else {
-    let border = 0.4pt + rgb("#7777ff")
+    let border = 0.4pt + rgb("#0000ff")
     show raw.line: jt => {
       block(
         place(
@@ -236,22 +230,25 @@
 
 #show math.equation: set text(font: ("Tuack-NG Math Symbols", "Latin Modern Math"))
 
-#set table(stroke: 0.3pt + white, inset: (top: 4.5pt, bottom: 4.5pt))
+#set table(stroke: 0.3pt, inset: (top: 4.5pt, bottom: 4.5pt))
 
 #align(center)[
+
+  #image("ccpc.png")
+
   #if data.title != "" {
-    text(size: 22pt, weight: "bold", font: ("Latin Modern Roman 12", "SimHei"), data.title)
+    text(size: 36pt, weight: "bold", font: ("Latin Modern Roman 12", "SimHei"), data.title)
   }
 
   #if data.subtitle != "" {
-    text(size: 22pt, font: ("Latin Modern Roman 17", "SimHei"), data.subtitle)
+    text(size: 36pt, font: ("Latin Modern Roman 17", "SimHei"), data.subtitle)
   }
 
-  #if data.dayname != "" { text(size: 22pt, font: ("Latin Modern Roman 17", "KaiTi"), data.dayname) }
+  #if data.dayname != "" { text(size: 42pt, font: ("Latin Modern Roman 17", "KaiTi"), data.dayname) }
 
   #if time != none {
     text(
-      size: 15pt,
+      size: 16pt,
       font: ("Latin Modern Roman 17", "SimHei"),
       "时间："
         + {
@@ -281,6 +278,49 @@
   }
 ]
 
+// #figure(table(
+//   columns: (
+//     if problems.len() >= 4 { 22% } else { 1fr },
+//     ..for _ in range(0, problems.len()) { (1fr,) },
+//   ),
+//   align: left + bottom,
+//   [题目名称],
+//   ..for i in problems { (i.title,) },
+//   [题目类型],
+//   ..for i in problems { (i.type,) },
+//   ..if data.noi_style {
+//     (
+//       [目录],
+//       ..for i in problems { (raw(i.dir),) },
+//       [可执行文件名],
+//       ..for i in problems { (raw(i.exec),) },
+//     )
+//   },
+//   ..if data.file_io {
+//     (
+//       [输入文件名],
+//       ..for i in problems { (raw(i.input),) },
+//       [输出文件名],
+//       ..for i in problems { (raw(i.output),) },
+//     )
+//   },
+//   [每个测试点时限],
+//   ..for i in problems { (i.time_limit,) },
+//   [内存限制],
+//   ..for i in problems { (i.memory_limit,) },
+//   if data.noi_style { [测试点数目] } else { [子任务数目] },
+//   ..for i in problems { (i.testcase,) },
+//   ..if data.noi_style {
+//     (
+//       [测试点是否等分 ],
+//       ..for i in problems { (i.point_equal,) },
+//     )
+//   },
+//   ..if data.use_pretest {
+//     ([预测试点数目], ..for i in problems { (i.pretestcase,) })
+//   },
+// ))
+
 #let calc_language_name_content(c) = {
   let w = 36pt
   if measure(c).width <= w {
@@ -288,118 +328,86 @@
   } else { c }
 }
 
-#let render-meta-table(chunk) = {
-  figure(table(
-    columns: (
-      if chunk.len() >= 4 { 22% } else { 1fr },
-      ..for _ in range(0, chunk.len()) { (1fr,) },
-    ),
-    align: left + bottom,
-    [题目名称],
-    ..for i in chunk { (i.title,) },
-    [题目类型],
-    ..for i in chunk { (i.type,) },
-    ..if data.noi_style {
-      (
-        [目录],
-        ..for i in chunk { (raw(i.dir),) },
-        [可执行文件名],
-        ..for i in chunk { (raw(i.exec),) },
-      )
-    },
-    ..if data.file_io {
-      (
-        [输入文件名],
-        ..for i in chunk { (raw(i.input),) },
-        [输出文件名],
-        ..for i in chunk { (raw(i.output),) },
-      )
-    },
-    [每个测试点时限],
-    ..for i in chunk { (i.time_limit,) },
-    [内存限制],
-    ..for i in chunk { (i.memory_limit,) },
-    if data.noi_style { [测试点数目] } else { [子任务数目] },
-    ..for i in chunk { (i.testcase,) },
-    ..if data.noi_style {
-      (
-        [测试点是否等分 ],
-        ..for i in chunk { (i.point_equal,) },
-      )
-    },
-    ..if data.use_pretest {
-      ([预测试点数目], ..for i in chunk { (i.pretestcase,) })
-    },
-  ))
-}
+// #if data.noi_style {
+//   [
+//     提交源程序文件名
+//     #figure(table(
+//       columns: (
+//         if problems.len() >= 4 { 22% } else { 1fr },
+//         ..for _ in range(0, problems.len()) { (1fr,) },
+//       ),
+//       align: left + bottom,
+//       ..for i in range(0, data.support_languages.len()) {
+//         (
+//           [对于#context calc_language_name_content(data.support_languages.at(i).name)语言],
+//           ..for j in problems {
+//             (raw(j.submit_filename.at(i)),)
+//           },
+//         )
+//       }
+//     ))
+//   ]
+// }
 
-#let render-submit-filename-table(chunk) = {
-  [
-    提交源程序文件名
-    #figure(table(
-      columns: (
-        if chunk.len() >= 4 { 22% } else { 1fr },
-        ..for _ in range(0, chunk.len()) { (1fr,) },
-      ),
-      align: left + bottom,
-      ..for i in range(0, data.support_languages.len()) {
-        (
-          [对于#context calc_language_name_content(data.support_languages.at(i).name)语言],
-          ..for j in chunk {
-            (raw(j.submit_filename.at(i)),)
-          },
-        )
-      }
-    ))
-  ]
-}
-
-#let problems-chunks = {
-  let chunks = ()
-  let i = 0
-  while i < problems.len() {
-    chunks.push(problems.slice(i, calc.min(i + 4, problems.len())))
-    i += 4
-  }
-  chunks
-}
-
-// 每四道题一个表格
-// 局限性：可能啥时候四个也超（TODO，也许哪一天可以配置）
-#for chunk in problems-chunks {
-  render-meta-table(chunk)
-  if data.noi_style {
-    render-submit-filename-table(chunk)
-  }
-}
-
-编译选项
-#figure(table(
-  columns: (
-    if problems.len() >= 4 { 22% } else { 1fr },
-    ..for _ in range(0, problems.len()) { (1fr,) },
-  ),
-  align: (left + bottom, center + bottom),
-  ..for lang in data.support_languages {
-    (
-      [对于#context calc_language_name_content(lang.name)语言],
-      ..if (problems.len() > 0) { (table.cell(colspan: problems.len(), raw(lang.compile_options)),) },
-    )
-  },
-))
+// 编译选项
+// #figure(table(
+//   columns: (
+//     if problems.len() >= 4 { 22% } else { 1fr },
+//     ..for _ in range(0, problems.len()) { (1fr,) },
+//   ),
+//   align: (left + bottom, center + bottom),
+//   ..for lang in data.support_languages {
+//     (
+//       [对于#context calc_language_name_content(lang.name)语言],
+//       ..if (problems.len() > 0) { (table.cell(colspan: problems.len(), raw(lang.compile_options)),) },
+//     )
+//   },
+// ))
 
 
 #set table(
   stroke: (x, y) => (
-    left: if x > 0 { 0.4pt + white },
-    bottom: 2pt + white,
-    top: if y == 0 { 2pt + white } else if y == 1 { 1.2pt + white } else { 0.4pt + white },
+    left: if x > 0 { .4pt },
+    bottom: 2pt,
+    top: if y == 0 { 2pt } else if y == 1 { 1.2pt } else { .4pt },
   ),
   inset: (top: 5pt, bottom: 5pt),
   align: center + horizon,
 )
 
-#include "precaution.typ"
+// #include "precaution.typ"
+
+// #set heading(numbering: "1.")
+// 基础目录设置
+#set outline(
+  title: align(left, text(size: 14pt, "目  录")), // 或使用变量: [#thecontent]
+  depth: 1,
+  indent: auto,
+)
+
+#show outline.entry.where(level: 1): it => {
+  v(24pt, weak: true)
+
+  link(
+    it.element.location(),
+    text(
+      font: ("Latin Modern Roman 12", "SimHei"),
+      size: 12pt,
+      weight: "bold",
+      fill: rgb("#0000FF"),
+      it.body(),
+    ),
+  )
+  h(1fr)
+  text(
+    font: ("Latin Modern Roman 12", "SimHei"),
+    size: 12pt,
+    weight: "bold",
+    it.page(),
+  )
+}
+
+#outline(depth: 1, indent: 4pt)
 
 #let current-problem-idx = counter("current-problem-idx")
 
@@ -411,22 +419,35 @@
       #text(size: 10pt, font: ("Latin Modern Roman", "SimSun"))[
         #data.title
         #data.subtitle
-        #h(1fr)
-        #data.dayname
-        #prob.title（#prob.name）
+        // #h(1fr)
+        // #data.dayname
+        // #prob.title（#prob.name）
       ]
       #v(-4pt)
-      #line(length: 100%, stroke: 0.3pt + white)
+      #line(length: 100%, stroke: 0.3pt)
     ]
   },
-  numbering: (now, total) => [#text(
-    size: 10pt,
-  )[第 #(now) 页 ~~~~ 共 #link((page: total, x: 2.5cm, y: 1.5cm))[#text(fill: rgb("#7777ff"), stroke: 0.15pt + rgb("#7777ff"))[#(total)]] 页]],
+  footer: context {
+    let now = counter(page).get().first()
+    let total = counter(page).final().first()
+    align(center)[
+      #text(
+        size: 10pt,
+      )[第 #now 页 ~~~~ 共 #link((page: total, x: 2.5cm, y: 1.5cm))[#text(fill: rgb("#0000ff"))[#total]] 页]
+    ]
+  },
 )
+
+
+#let char_shift(char, offset) = {
+  let code = sys.char-code(char) // 获取字符的 Unicode 码点
+  sys.char-from-code(code + offset) // 创建新字符
+}
 
 #for (i, p) in problems.enumerate() {
   pagebreak()
-  heading(level: 1, [#p.title（#p.name）])
+  heading(level: 1, [#numbering("A .", i + 1) #p.title ~~/~~ #p.name])
+  [#strong[时间限制：] #p.time_limit]
   include "problem-" + str(i) + ".typ"
   current-problem-idx.step()
 }

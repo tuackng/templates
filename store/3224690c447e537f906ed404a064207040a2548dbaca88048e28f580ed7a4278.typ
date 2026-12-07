@@ -1,4 +1,4 @@
-#import "@preview/mitex:0.2.7": mi
+#import "vendor/mitex/lib.typ": mi
 
 #let thematic-break = line(
   length: 100%,

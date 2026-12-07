@@ -25,13 +25,19 @@
   none
 }
 
-#import "@preview/oxifmt:1.0.0": strfmt
+#import "vendor/oxifmt/lib.typ": strfmt
 
 #let cjk-align-mark = box(width: 0pt, hide[兔])
 
 #set document(title: data.title)
-#set page(paper: "a4", margin: (left: 2.5cm, right: 2.5cm, top: 2.5cm, bottom: 2.5cm))
-#set text(lang: "zh", font: ("Latin Modern Roman 12", "SimSun"), size: 12pt)
+#set page(paper: "a4", margin: (left: 2.5cm, right: 2.5cm, top: 2.5cm, bottom: 2.5cm), fill: rgb("#121314"))
+#set text(
+  lang: "zh",
+  font: ("Latin Modern Roman 12", "SimSun"),
+  size: 12pt,
+  fill: rgb("#ffffff"),
+  stroke: 0.15pt + rgb("#ffffff"),
+)
 #set par(first-line-indent: (amount: 2em, all: true), spacing: 0.7em, leading: 0.7em)
 
 // From <https://guide.typst.dev/FAQ/fix-enum-list>
@@ -145,7 +151,7 @@
     show regex("\p{sc=Hani}+"): s => {
       underline(s, offset: 3pt, stroke: (
         cap: "round",
-        thickness: 0.1em,
+        thickness: 0.15em,
         dash: (array: (0em, 1em), phase: 0.5em),
       ))
     }
@@ -174,14 +180,14 @@
     it
   }
 }
-#show link: set text(fill: rgb("#ed028c"))
+#show link: set text(fill: rgb("#ed028c"), stroke: 0.15pt + rgb("#ed028c"))
 #show raw: it => {
   in-raw.update(true)
   let mono-font = ("Consolas", "SimSun")
-  set text(font: mono-font, size: 12pt)
+  set text(font: mono-font, size: 12pt, stroke: none)
   show strong: it => text(it.body, weight: "medium")
   if not it.block { it } else {
-    let border = 0.4pt + rgb("#0000ff")
+    let border = 0.4pt + rgb("#7777ff")
     show raw.line: jt => {
       block(
         place(
@@ -230,7 +236,7 @@
 
 #show math.equation: set text(font: ("Tuack-NG Math Symbols", "Latin Modern Math"))
 
-#set table(stroke: 0.3pt, inset: (top: 4.5pt, bottom: 4.5pt))
+#set table(stroke: 0.3pt + white, inset: (top: 4.5pt, bottom: 4.5pt))
 
 #align(center)[
   #if data.title != "" {
@@ -385,9 +391,9 @@
 
 #set table(
   stroke: (x, y) => (
-    left: if x > 0 { .4pt },
-    bottom: 2pt,
-    top: if y == 0 { 2pt } else if y == 1 { 1.2pt } else { .4pt },
+    left: if x > 0 { 0.4pt + white },
+    bottom: 2pt + white,
+    top: if y == 0 { 2pt + white } else if y == 1 { 1.2pt + white } else { 0.4pt + white },
   ),
   inset: (top: 5pt, bottom: 5pt),
   align: center + horizon,
@@ -410,12 +416,12 @@
         #prob.title（#prob.name）
       ]
       #v(-4pt)
-      #line(length: 100%, stroke: 0.3pt)
+      #line(length: 100%, stroke: 0.3pt + white)
     ]
   },
   numbering: (now, total) => [#text(
     size: 10pt,
-  )[第 #(now) 页 ~~~~ 共 #link((page: total, x: 2.5cm, y: 1.5cm))[#text(fill: rgb("#0000ff"))[#(total)]] 页]],
+  )[第 #(now) 页 ~~~~ 共 #link((page: total, x: 2.5cm, y: 1.5cm))[#text(fill: rgb("#7777ff"), stroke: 0.15pt + rgb("#7777ff"))[#(total)]] 页]],
 )
 
 #for (i, p) in problems.enumerate() {
